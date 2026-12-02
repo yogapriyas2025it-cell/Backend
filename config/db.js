@@ -1,7 +1,7 @@
 const mongoose = require('mongoose')
 let connection=async()=>{
     try{
-        await mongoose.connect('mongodb://localhost:27017/Yogazz')
+        await mongoose.connect(process.env.MONGODBURL)
         console.log("db is connected")
     }catch (error)
     {
