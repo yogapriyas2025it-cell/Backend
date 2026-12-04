@@ -9,16 +9,20 @@ const limiter = require('./middleware/ratelimit')
 require('dotenv').config()
 //const Users = require('./models/usermodel')
 //const sendemail = require('./utils/gmail')
+const helmet = require('helmet')
 const app = express();
 const port = process.env.PORT || 3000
 //routes
 let productroutes = require('./routes/productroutes')
 let userroutes = require('./routes/userroutes')
+let globalerrors = require('./middleware/globalcatches')
 //To register a MIDDLEWARE
 app.use(express.json())
 app.use(morgan('combined'))
 app.use(cors())
 app.use(limiter);
+app.use(helmet())
+app.use(globalerrors)
 app.use('/',productroutes)
 app.use('/api',userroutes)
 
